@@ -1,0 +1,144 @@
+import java.util.Scanner;
+
+public class Main {
+
+    public static double lerNota(Scanner leia) {
+        double nota = -1;
+
+        do {
+            System.out.print("Nota do aluno: ");
+            String entrada = leia.nextLine();
+
+            try {
+                nota = Double.parseDouble(entrada.replace(",", "."));
+
+                if (nota < 0 || nota > 10) {
+                    System.out.println("Nota inválida! Digite entre 0 e 10.");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Digite uma nota válida!");
+                nota = -1;
+            }
+
+        } while (nota < 0 || nota > 10);
+
+        return nota;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner leia = new Scanner(System.in);
+
+        System.out.println("INSTITUTO FUTURO DIGITAL");
+        System.out.println("Sistema Acadêmico");
+        System.out.println("===============================================");
+        System.out.println("Bem-vindo, Professor!");
+        System.out.println("Login de acesso");
+
+        String[] nomes = new String[3];
+        char[] presencas = new char[3];
+        double[] notas = new double[3];
+
+        String usuario;
+        String senha;
+        int tentativas = 0;
+        boolean acesso = false;
+
+        while (acesso == false) {
+            tentativas = 0;
+
+            while (tentativas < 3 && acesso == false) {
+
+                System.out.print("Digite seu usuário: ");
+                usuario = leia.nextLine();
+
+                System.out.print("Digite sua senha: ");
+                senha = leia.nextLine();
+
+                if (usuario.equals("professor") && senha.equals("12345")) {
+                    System.out.println("ACESSO PERMITIDO!");
+                    acesso = true;
+
+                } else {
+                    System.out.println("ACESSO NEGADO!");
+                    System.out.println();
+
+                    tentativas++;
+                    System.out.println("Tentativas restantes: " + (3 - tentativas));
+                }
+            }
+
+            if (acesso == false) {
+                System.out.println("ACESSO BLOQUEADO!");
+                System.out.println("Aguarde 10 segundos para tentar novamente.");
+
+                try {
+                    Thread.sleep(10000);
+
+                } catch (InterruptedException e) {
+                    System.out.println("Erro!");
+                }
+            }
+        }
+
+        // Cadastro dos três alunos
+
+        for (int i = 0; i < 3; i++) {
+
+            System.out.print("Digite o nome do aluno: ");
+            nomes[i] = leia.nextLine();
+
+            do {
+                System.out.print("Presença (S/N): ");
+                presencas[i] = leia.nextLine().toUpperCase().charAt(0);
+
+                if (presencas[i] != 'S' && presencas[i] != 'N') {
+                    System.out.println("Presença inválida! Digite S ou N.");
+                }
+
+            } while (presencas[i] != 'S' && presencas[i] != 'N');
+
+            notas[i] = lerNota(leia);
+        }
+
+        // Relatório acadêmico
+
+        System.out.println();
+        System.out.println("RELATÓRIO ACADÊMICO");
+        System.out.println("===============================================");
+
+        for (int i = 0; i < 3; i++) {
+
+            System.out.println("Aluno: " + nomes[i]);
+            System.out.println("Nota: " + notas[i]);
+
+            if (presencas[i] == 'S') {
+                System.out.println("Presença: Presente");
+            } else {
+                System.out.println("Presença: Ausente");
+            }
+
+            if (notas[i] >= 7 && presencas[i] == 'S') {
+                System.out.println("Situação: APROVADO");
+            } else {
+                System.out.println("Situação: ATENÇÃO");
+            }
+
+            System.out.println("-----------------------------------------------");
+        }
+
+        // Encerramento
+
+        System.out.println();
+        System.out.println("===============================================");
+        System.out.println("ENCERRAMENTO DO SISTEMA");
+        System.out.println("===============================================");
+        System.out.println();
+        System.out.println("Professor, seus registros foram realizados.");
+        System.out.println("Obrigado por utilizar o sistema!");
+        System.out.println("Ate a proxima!");
+
+        leia.close();
+    }
+}
